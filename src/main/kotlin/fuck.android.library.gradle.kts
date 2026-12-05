@@ -14,21 +14,26 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val localConsumerRules = file("consumer-rules.pro")
+val localProguardRules = file("proguard-rules.pro")
+
 extensions.configure<LibraryExtension> {
     compileSdk = 36
 
     defaultConfig {
         minSdk = 24
-        consumerProguardFiles("consumer-rules.pro")
+        if (localConsumerRules.isFile) {
+            consumerProguardFiles(localConsumerRules)
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            if (localProguardRules.isFile) {
+                proguardFiles(localProguardRules)
+            }
         }
     }
 

@@ -12,7 +12,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
  *  - compileSdk 36 / targetSdk 36 / minSdk 26
  *  - Java 21 + Kotlin jvmTarget 21
  *  - `versionCode` / `versionName` derived from the git history, with fallbacks
- *  - release build type: R8 + resource shrinking + release signing when available
+ *  - release build type: R8 + resource shrinking + shared default ProGuard rules (plus optional
+ *    module-local `proguard-rules.pro`; override completely with `setProguardFiles(...)`) +
+ *    release signing when available
  *  - debug build type: `.debug` application id suffix
  *  - `buildConfig = true`, `vectorDrawables.useSupportLibrary = true`
  *  - `localeFilters` starts at `en`
@@ -52,6 +54,9 @@ if (hasReleaseSigning) {
             "release builds produce an unsigned APK"
     )
 }
+
+val sharedProguardRules = rootProject.file("build-logic/proguard/default-rules.pro")
+val localProguardRules = file("proguard-rules.pro")
 
 extensions.configure<ApplicationExtension> {
     compileSdk = 36
@@ -94,8 +99,11 @@ extensions.configure<ApplicationExtension> {
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                sharedProguardRules,
             )
+            if (localProguardRules.isFile) {
+                proguardFiles(localProguardRules)
+            }
             if (releaseSigningConfig != null) {
                 signingConfig = releaseSigningConfig
             }
