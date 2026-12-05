@@ -10,8 +10,8 @@ what makes it different.
 
 | plugin id | applies to | provides |
 |---|---|---|
-| `fuck.android.application` | `:app` of an application project | AGP application + Kotlin, compileSdk 36 / targetSdk 36 / minSdk 26, Java 21, git-based `versionCode`/`versionName`, release build type (R8 + shrink + shared ProGuard rules + signing when available), debug `.debug` suffix, `buildConfig`, `vectorDrawables.useSupportLibrary`, `localeFilters = [en]` |
-| `fuck.android.library` | library modules such as `:ui` | AGP library + Kotlin, compileSdk 36, minSdk 24, Java 21, optional `consumer-rules.pro` / `proguard-rules.pro`, non-minified release |
+| `fuck.android.application` | `:app` of an application project | AGP application + Kotlin, compileSdk 37 / targetSdk 37 / minSdk 26, Java 21, git-based `versionCode`/`versionName`, release build type (R8 + shrink + shared ProGuard rules + signing when available), debug `.debug` suffix, `buildConfig`, `vectorDrawables.useSupportLibrary`, `localeFilters = [en]` |
+| `fuck.android.library` | library modules such as `:ui` | AGP library + Kotlin, compileSdk 37, minSdk 24, Java 21, optional `consumer-rules.pro` / `proguard-rules.pro`, non-minified release |
 | `fuck.compose` | any module using Compose | Compose compiler plugin, `buildFeatures.compose = true` and the whole Compose dependency stack pinned by the Compose BOM |
 | `fuck.xposed.legacy` | classic Xposed modules | `compileOnly(de.robv.android.xposed:api)` and shared legacy Xposed ProGuard keep rules |
 | `fuck.xposed.modern` | libxposed modules | `compileOnly(io.github.libxposed:api)`, `implementation(io.github.libxposed:service)`, `META-INF/xposed/*` merge rule |

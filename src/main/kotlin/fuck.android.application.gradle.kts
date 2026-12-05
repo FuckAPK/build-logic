@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
  * Provided defaults (override them in the module's own `android { }` block, which always runs
  * after this plugin):
  *
- *  - compileSdk 36 / targetSdk 36 / minSdk 26
+ *  - compileSdk 37 / targetSdk 37 / minSdk 26
  *  - Java 21 + Kotlin jvmTarget 21
  *  - `versionCode` / `versionName` derived from the git history, with fallbacks
  *  - release build type: R8 + resource shrinking + shared default ProGuard rules (plus optional
@@ -59,10 +59,14 @@ val sharedProguardRules = rootProject.file("build-logic/proguard/default-rules.p
 val localProguardRules = file("proguard-rules.pro")
 
 extensions.configure<ApplicationExtension> {
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
 
     defaultConfig {
-        targetSdk = 36
+        targetSdk = 37
         minSdk = 26
         versionCode = computedVersionCode.get()
         versionName = computedVersionName.get()

@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 /**
  * Shared configuration for FuckAPK *library* modules (currently `:ui`).
  *
- * Defaults: compileSdk 36, minSdk 24, Java 21 / Kotlin jvmTarget 21, consumer proguard rules
+ * Defaults: compileSdk 37, minSdk 24, Java 21 / Kotlin jvmTarget 21, consumer proguard rules
  * from `consumer-rules.pro`, and a non-minified release variant (libraries are shrunk by the
  * consuming app).
  */
@@ -18,7 +18,11 @@ val localConsumerRules = file("consumer-rules.pro")
 val localProguardRules = file("proguard-rules.pro")
 
 extensions.configure<LibraryExtension> {
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 0
+        }
+    }
 
     defaultConfig {
         minSdk = 24
