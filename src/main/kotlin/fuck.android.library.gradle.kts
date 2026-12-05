@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
  */
 plugins {
     id("com.android.library")
-    id("org.jetbrains.kotlin.android")
 }
 
 val localConsumerRules = file("consumer-rules.pro")

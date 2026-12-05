@@ -25,7 +25,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
  */
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 /** Runs `git` in the repository root and returns its trimmed stdout ("" when it fails). */
